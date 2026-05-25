@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.empresa.ad.controller.DashboardController"
+            prefHeight="600.0" prefWidth="1000.0">
+
+    <VBox spacing="20.0"
+          AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0"
+          AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+
+        <Label text="Dashboard"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F2D3D;"/>
+
+        <!-- Tarjetas estadísticas -->
+        <HBox spacing="20.0">
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #CFD8DC; -fx-border-radius: 8; -fx-padding: 18;">
+                <Label text="Usuarios activos" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="lblUsuariosActivos" text="0"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #CFD8DC; -fx-border-radius: 8; -fx-padding: 18;">
+                <Label text="Permisos asignados" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="lblPermisos" text="0"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #CFD8DC; -fx-border-radius: 8; -fx-padding: 18;">
+                <Label text="Actividades registradas" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="lblActividades" text="0"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Actividades recientes"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #37474F;"/>
+
+        <TableView fx:id="tblActividades" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFecha"    text="Fecha"    prefWidth="160"/>
+                <TableColumn fx:id="colUsuario"  text="Usuario"  prefWidth="180"/>
+                <TableColumn fx:id="colAccion"   text="Acción"   prefWidth="220"/>
+                <TableColumn fx:id="colDetalle"  text="Detalle"  prefWidth="320"/>
+                <TableColumn fx:id="colResultado" text="Resultado" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

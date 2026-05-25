@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.empresa.ad.controller.LoginController"
+            prefHeight="500.0" prefWidth="420.0"
+            style="-fx-background-color: #ECEFF1;">
+
+    <VBox alignment="TOP_CENTER" spacing="14.0"
+          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+        <ImageView fx:id="logo" fitHeight="90.0" fitWidth="90.0" preserveRatio="true">
+            <Image url="@../images/logo.png"/>
+        </ImageView>
+
+        <Label text="Sistema Gestión Active Directory"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2D3D;"/>
+        <Label text="Inicio de sesión"
+               style="-fx-font-size: 12px; -fx-text-fill: #607D8B;"/>
+
+        <Label text="Usuario" style="-fx-text-fill: #37474F;" maxWidth="Infinity">
+            <VBox.margin><Insets top="15"/></VBox.margin>
+        </Label>
+        <TextField fx:id="txtUsuario" promptText="usuario.dominio" maxWidth="Infinity"/>
+
+        <Label text="Contraseña" style="-fx-text-fill: #37474F;" maxWidth="Infinity"/>
+        <PasswordField fx:id="txtPassword" promptText="••••••••" maxWidth="Infinity"/>
+
+        <Button fx:id="btnIniciar" text="Iniciar sesión" onAction="#onIniciarSesion"
+                maxWidth="Infinity"
+                style="-fx-background-color: #2C3E50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 0 10 0;">
+            <VBox.margin><Insets top="10"/></VBox.margin>
+        </Button>
+
+        <Label fx:id="lblMensaje" text=""
+               style="-fx-text-fill: #E74C3C; -fx-font-size: 12px;" wrapText="true"/>
+    </VBox>
+</AnchorPane>

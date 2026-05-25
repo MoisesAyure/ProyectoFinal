@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.proyectoFinal.controller.MainController"
+            prefHeight="720.0" prefWidth="1280.0"
+            style="-fx-background-color: #F4F6F8;">
+
+    <!-- TOP: Barra superior -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0"
+              style="-fx-background-color: #1F2D3D; -fx-padding: 12 20 12 20;">
+            <Label text="Sistema Gestión Active Directory"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUsuario" text="Usuario: administrador"
+                   style="-fx-text-fill: #CFD8DC; -fx-font-size: 13px;"/>
+            <Button fx:id="btnCerrarSesion" text="Cerrar sesión" onAction="#onCerrarSesion"
+                    style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- LEFT: Menú lateral -->
+    <left>
+        <VBox spacing="6.0" prefWidth="220.0"
+              style="-fx-background-color: #2C3E50; -fx-padding: 20 12 20 12;">
+            <Label text="MENÚ PRINCIPAL"
+                   style="-fx-text-fill: #95A5A6; -fx-font-size: 11px; -fx-font-weight: bold;">
+                <VBox.margin><Insets bottom="10.0" left="6.0"/></VBox.margin>
+            </Label>
+            <Button fx:id="btnDashboard"    text="Dashboard"            onAction="#onDashboard"    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+            <Button fx:id="btnUsuarios"     text="Gestión Usuarios"     onAction="#onUsuarios"     maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+            <Button fx:id="btnPermisos"     text="Gestión Permisos"     onAction="#onPermisos"     maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+            <Button fx:id="btnAuditoria"    text="Auditoría"            onAction="#onAuditoria"    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+            <Button fx:id="btnCargaMasiva"  text="Carga Masiva Excel"   onAction="#onCargaMasiva"  maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+            <Separator/>
+            <Button fx:id="btnConfiguracion" text="Configuración"       onAction="#onConfiguracion" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: Contenedor dinámico -->
+    <center>
+        <AnchorPane fx:id="contentPane" style="-fx-background-color: #F4F6F8;">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+        </AnchorPane>
+    </center>
+
+</BorderPane>
